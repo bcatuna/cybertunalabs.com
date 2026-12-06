@@ -416,4 +416,48 @@
       lightImg.removeAttribute("src");
     });
   }
+
+  function normalizePath(path) {
+    if (!path || path === "/") return "/";
+    return path.replace(/\/index\.html$/, "/").replace(/\/$/, "") || "/";
+  }
+
+  function hashId(hash) {
+    if (!hash || hash === "#") return "";
+    try {
+      return decodeURIComponent(hash.slice(1));
+    } catch (err) {
+      return hash.slice(1);
+    }
+  }
+
+  function scrollToId(id) {
+    if (!id || id === "main") return false;
+    var el = document.getElementById(id);
+    if (!el) return false;
+    el.scrollIntoView({ behavior: "smooth" });
+    return true;
+  }
+
+  document.addEventListener("click", function (event) {
+    if (event.defaultPrevented || event.button !== 0) return;
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    var link = event.target.closest && event.target.closest("a[href]");
+    if (!link || (link.target && link.target !== "_self")) return;
+    var id = hashId(link.hash);
+    if (!id || id === "main") return;
+    if (link.origin !== location.origin) return;
+    if (normalizePath(link.pathname) !== normalizePath(location.pathname) || link.search !== location.search) return;
+    if (!document.getElementById(id)) return;
+    event.preventDefault();
+    scrollToId(id);
+  });
+
+  var loadId = hashId(location.hash);
+  if (loadId && loadId !== "main") {
+    scrollToId(loadId);
+    if (history.replaceState) {
+      history.replaceState(null, "", location.pathname + location.search);
+    }
+  }
 })();
