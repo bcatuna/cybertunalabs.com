@@ -1,6 +1,6 @@
 # Cyber Tuna Labs LLC
 
-Official studio website for Cyber Tuna Labs LLC, published at [cybertunalabs.com](https://cybertunalabs.com).
+Official studio website for Cyber Tuna Labs LLC, published at [cybertunalabs.com](https://cybertunalabs.com). The studio makes mobile games. Swarm Genesis and Cosmic Weave are coming soon to iOS and Android.
 
 The site is static HTML and CSS. GitHub Pages can serve it from the root of the `main` branch. `CNAME` sets the custom domain. `.nojekyll` disables Jekyll so the files are published as written.
 
