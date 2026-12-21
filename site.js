@@ -346,6 +346,14 @@
     return Array.prototype.slice.call(gallery.querySelectorAll(".thumb"));
   }
 
+  function safeAsset(path) {
+    if (!path || typeof path !== "string") return "";
+    if (path.indexOf("/assets/") !== 0) return "";
+    if (path.indexOf("..") !== -1 || path.indexOf("//") !== -1) return "";
+    if (!/\.(webp|jpg|jpeg|png)$/i.test(path)) return "";
+    return path;
+  }
+
   function apply(gallery, i) {
     var thumbs = thumbsOf(gallery);
     if (!thumbs.length) return;
@@ -354,9 +362,10 @@
     var shot = gallery.querySelector(".device-hit img");
     var source = gallery.querySelector(".device-hit source");
     var alt = button.getAttribute("data-alt") || "";
+    var webp = safeAsset(button.getAttribute("data-webp"));
     if (source) source.removeAttribute("srcset");
-    if (shot) {
-      shot.src = button.getAttribute("data-webp");
+    if (shot && webp) {
+      shot.src = webp;
       shot.alt = alt;
     }
     thumbs.forEach(function (thumb, n) {
@@ -374,7 +383,9 @@
     var button = thumbs[index];
     if (!button) return;
     active = gallery;
-    lightImg.src = button.getAttribute("data-full") || button.getAttribute("data-webp");
+    var full = safeAsset(button.getAttribute("data-full") || button.getAttribute("data-webp"));
+    if (!full) return;
+    lightImg.src = full;
     lightImg.alt = button.getAttribute("data-alt") || "";
     if (lightCap) lightCap.textContent = button.getAttribute("data-alt") || "";
     if (!dialog.open) dialog.showModal();

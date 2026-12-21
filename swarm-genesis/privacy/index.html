@@ -2,6 +2,9 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<script src="/security.js?v=1"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="/favicon.ico?v=3" sizes="16x16 32x32 48x48">
 <link rel="icon" href="/assets/brand/favicon-16.png?v=3" sizes="16x16" type="image/png">
@@ -31,144 +34,7 @@
 <meta name="twitter:description" content="Privacy Policy for Swarm Genesis, operated by Cyber Tuna Labs LLC.">
 <meta name="twitter:image" content="https://cybertunalabs.com/assets/brand/og-image.png">
 <meta name="twitter:image:alt" content="Cyber Tuna Labs logo">
-<style>
-
-:root{
-  --bg:#f6f3ec;
-  --fg:#1b1d21;
-  --muted:#4d5560;
-  --accent:#0b4f6c;
-  --accent-2:#8a3b12;
-  --card:#fffdf8;
-  --border:#d8d0c2;
-  --banner-bg:#3c2a0a;
-  --banner-fg:#ffe8b5;
-  --note-bg:#f3ead6;
-  --note-fg:#3c2a0a;
-  --activate-bg:#f8ece4;
-  --activate-fg:#7a2e0d;
-  --link:#0b4f6c;
-  --link-hover:#092f42;
-}
-@media (prefers-color-scheme:dark){
-  :root{
-    --bg:#0c1016;
-    --fg:#e8eef6;
-    --muted:#a8b3c1;
-    --accent:#7ec8e3;
-    --accent-2:#ffb089;
-    --card:#141b24;
-    --border:#2a3442;
-    --banner-bg:#3d2c0c;
-    --banner-fg:#ffe7b3;
-    --note-bg:#241c10;
-    --note-fg:#ffe7b3;
-    --activate-bg:#2a1810;
-    --activate-fg:#ffb089;
-    --link:#8bd3ee;
-    --link-hover:#c7efff;
-  }
-}
-*{box-sizing:border-box;}
-html{scroll-behavior:smooth;}
-body{
-  margin:0;
-  background:var(--bg);
-  color:var(--fg);
-  font:17px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
-}
-.skip{position:absolute;left:-999px;top:auto;width:1px;height:1px;overflow:hidden;}
-.skip:focus{position:static;width:auto;height:auto;padding:8px 16px;display:inline-block;}
-.banner{
-  background:var(--banner-bg);
-  color:var(--banner-fg);
-  padding:12px 22px;
-  text-align:center;
-  font-size:14px;
-  font-weight:650;
-  letter-spacing:.02em;
-}
-header,main,footer{max-width:760px;margin:0 auto;padding:0 22px;}
-header{padding-top:36px;padding-bottom:8px;}
-h1{font-size:2rem;line-height:1.2;margin:0 0 10px;color:var(--accent);}
-h2{font-size:1.28rem;margin:2.1em 0 .5em;color:var(--accent);}
-h3{font-size:1.05rem;margin:1.4em 0 .4em;}
-p,li{color:var(--fg);}
-.muted,.meta{color:var(--muted);}
-.meta{margin:.15em 0;font-size:15.5px;}
-a{color:var(--link);}
-a:hover{color:var(--link-hover);}
-.note, .activate, .toc, .decisions{
-  background:var(--card);
-  border:1px solid var(--border);
-  border-radius:12px;
-  padding:14px 18px;
-  margin:18px 0;
-}
-.note{background:var(--note-bg);color:var(--note-fg);border-color:transparent;}
-.activate{
-  background:var(--activate-bg);
-  color:var(--activate-fg);
-  border-color:transparent;
-  font-weight:650;
-  font-size:15px;
-}
-.decisions ul{margin:8px 0 0;padding-left:1.2em;}
-.toc{font-size:15.5px;}
-.toc h2{margin-top:0;font-size:1.05rem;}
-.toc ol{margin:0;padding-left:1.25em;}
-.toc li{margin:.25em 0;}
-ul,ol{padding-left:1.25em;}
-li{margin:.35em 0;}
-.contact{
-  background:var(--card);
-  border:1px solid var(--border);
-  border-radius:12px;
-  padding:16px 18px;
-}
-footer{
-  padding:28px 22px 56px;
-  color:var(--muted);
-  font-size:14px;
-}
-footer p{color:var(--muted);}
-@media print{
-  .banner{background:#000;color:#000;border:2px solid #000;}
-  body{background:#fff;color:#000;}
-  a{color:#000;text-decoration:underline;}
-  .note,.activate,.toc,.decisions,.contact{break-inside:avoid;}
-}
-
-
-.studio-bar{
-  background:#07080d;
-  color:#f6f3ec;
-  border-bottom:1px solid rgba(246,243,236,.12);
-  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
-  font-size:15px;
-}
-.studio-bar-inner{
-  width:min(1160px,calc(100% - 2.5rem));
-  margin:0 auto;
-  min-height:64px;
-  padding:10px 0;
-  display:flex;
-  flex-wrap:wrap;
-  gap:10px 18px;
-  align-items:center;
-  justify-content:space-between;
-}
-.studio-bar a{color:#f6f3ec;font-weight:650;text-decoration:none;}
-.studio-bar a:hover,.studio-bar a:focus-visible{color:#8ef6ff;}
-.studio-brand{display:inline-flex;align-items:center;line-height:0;}
-.studio-brand img{height:36px;width:auto;display:block;}
-.studio-bar-links{display:flex;flex-wrap:wrap;gap:4px 14px;}
-table{border-collapse:collapse;width:100%;margin:1em 0;font-size:.95rem;display:block;overflow-x:auto;}
-th,td{border:1px solid var(--border);padding:6px 9px;text-align:left;vertical-align:top;}
-th{background:var(--note-bg);color:var(--note-fg);}
-blockquote.note{margin:1em 0;padding:10px 14px;border:1px solid var(--border);border-radius:8px;}
-blockquote.note p{margin:0;}
-</style>
+<link rel="stylesheet" href="/legal.css?v=1">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -183,16 +49,17 @@ blockquote.note p{margin:0;}
 </nav>
 <header>
   <h1>Swarm Genesis — Privacy Policy</h1>
-<p class="meta"><strong>Version:</strong> 2.0 (Swarm Genesis iOS / Android store launch)</p>
+<p class="meta"><strong>Version:</strong> 2.1 (status correction: coming soon to iOS and Android)</p>
 <p class="meta"><strong>Effective date:</strong> December 11, 2026</p>
-<p class="meta"><strong>Last updated:</strong> December 11, 2026</p>
+<p class="meta"><strong>Last updated:</strong> December 21, 2026</p>
 <p class="meta"><strong>Operator:</strong> Cyber Tuna Labs LLC, a Nevada limited liability company, Las Vegas, Nevada, United States</p>
 <p class="meta"><strong>Product:</strong> Swarm Genesis</p>
-<p class="meta"><strong>Public web preview:</strong> <a href="https://cybertunalabs.itch.io/swarm-genesis">https://cybertunalabs.itch.io/swarm-genesis</a></p>
+<p class="meta"><strong>Current status:</strong> Coming soon to iOS and Android. Swarm Genesis is not currently offered on the Apple App Store or Google Play. A public web preview is not currently offered.</p>
 <p class="meta"><strong>Official policy URL:</strong> <a href="https://cybertunalabs.com/swarm-genesis/privacy/">https://cybertunalabs.com/swarm-genesis/privacy/</a></p>
 <p class="meta"><strong>Change log</strong></p>
 <ul>
-<li><strong>Version 2.0 — December 11, 2026:</strong> Covers the Apple App Store and Google Play versions of Swarm Genesis (United States, rated 13+). Adds Google AdMob advertising (non-personalized ads only), opt-in Firebase Analytics and Crashlytics, in-app purchases, the in-game age screen and under-13 mode, a children's privacy notice with a written data retention policy, U.S. state privacy rights, and a rule for teens 13–15. Replaces the &quot;Planned Mobile Builds&quot; section of Version 1.0.</li>
+<li><strong>Version 2.1 — December 21, 2026:</strong> Status correction. Removes links to the former public itch.io preview, which is no longer offered. States that Swarm Genesis is coming soon to iOS and Android and is not currently offered on the Apple App Store or Google Play. The mobile data practices described in Version 2.0 are the practices planned for the forthcoming iOS and Android versions.</li>
+<li><strong>Version 2.0 — December 11, 2026:</strong> Describes the planned Apple App Store and Google Play versions of Swarm Genesis (United States, rated 13+). Adds Google AdMob advertising (non-personalized ads only), opt-in Firebase Analytics and Crashlytics, in-app purchases, the in-game age screen and under-13 mode, a children's privacy notice with a written data retention policy, U.S. state privacy rights, and a rule for teens 13–15. Replaces the &quot;Planned Mobile Builds&quot; section of Version 1.0.</li>
 <li><strong>Version 1.0 — November 26, 2026:</strong> First policy, covering the free web preview on itch.io.</li>
 </ul>
 </header>
@@ -204,8 +71,8 @@ blockquote.note p{margin:0;}
       <li><a href="#who-we-are">Who we are</a></li>
       <li><a href="#scope-and-current-status">Scope and current status</a></li>
       <li><a href="#the-short-version">The short version</a></li>
-      <li><a href="#information-handling-web-itch-io-preview-build">Information handling — Web / itch.io Preview Build</a></li>
-      <li><a href="#information-handling-mobile-game-ios-and-android">Information handling — mobile game (iOS and Android)</a></li>
+      <li><a href="#information-handling-web-itch-io-preview-build">Information handling — former web preview</a></li>
+      <li><a href="#information-handling-mobile-game-ios-and-android">Information handling — forthcoming mobile game (iOS and Android)</a></li>
       <li><a href="#childrens-privacy-coppa">Children’s privacy (COPPA)</a></li>
       <li><a href="#regional-privacy-rights">Regional privacy rights</a></li>
       <li><a href="#retention">Retention</a></li>
@@ -217,15 +84,15 @@ blockquote.note p{margin:0;}
 
 <h2 id="who-we-are">1. Who we are</h2>
 <p><strong>Cyber Tuna Labs LLC</strong> (“Cyber Tuna Labs,” “we,” “us,” or “our”) is a Nevada limited liability company located in Las Vegas, Nevada, United States. We operate the game <strong>Swarm Genesis</strong>.</p>
-<p>This Privacy Policy explains how we handle information in connection with Swarm Genesis: the free web preview on itch.io, and the Apple App Store and Google Play versions (the “mobile game”).</p>
+<p>This Privacy Policy explains how we handle information in connection with Swarm Genesis. The game is coming soon to iOS and Android. It is not currently offered on the Apple App Store or Google Play. A public web preview is not currently offered.</p>
 <h2 id="scope-and-current-status">2. Scope and current status</h2>
 <p>This policy covers:</p>
 <ol>
-<li>The <strong>Web / itch.io Preview Build</strong>, a free HTML5 version at <a href="https://cybertunalabs.itch.io/swarm-genesis">https://cybertunalabs.itch.io/swarm-genesis</a>; and</li>
-<li>The <strong>mobile game</strong> for iOS (Apple App Store) and Android (Google Play). The mobile game is offered <strong>in the United States only</strong>, is rated <strong>13+</strong>, and is <strong>not</strong> directed to children under 13. It is not enrolled in the Apple Kids Category or the Google Play Families program.</li>
+<li>The <strong>forthcoming mobile game</strong> for iOS and Android. When released, the mobile game is intended for the <strong>United States only</strong>, rated <strong>13+</strong>, and <strong>not</strong> directed to children under 13. It is not planned for the Apple Kids Category or the Google Play Families program. Swarm Genesis is not currently offered on the Apple App Store or Google Play.</li>
+<li>Any earlier web preview build that a player may already have used. A public web preview is <strong>not currently offered</strong>.</li>
 </ol>
-<p>As of December 11, 2026, Swarm Genesis does <strong>not</strong> include player accounts, cloud save to a Cyber Tuna Labs server, or a studio game backend. We do not run a server that receives your gameplay. Your progress stays on your device.</p>
-<p>The mobile game does include these third-party services, described in Section 5: Google AdMob (advertising) and Google’s User Messaging Platform; Google Firebase Analytics and Firebase Crashlytics (only if you opt in); and Apple’s or Google’s in-app purchase systems. The web preview includes none of them.</p>
+<p>Swarm Genesis does <strong>not</strong> include player accounts, cloud save to a Cyber Tuna Labs server, or a studio game backend. We do not run a server that receives your gameplay. Your progress stays on your device.</p>
+<p>When the mobile game is released, it is planned to include these third-party services, described in Section 5: Google AdMob (advertising) and Google’s User Messaging Platform; Google Firebase Analytics and Firebase Crashlytics (only if you opt in); and Apple’s or Google’s in-app purchase systems. A former web preview did not include them.</p>
 <h2 id="the-short-version">3. The short version</h2>
 <p><strong>Everyone</strong></p>
 <ul>
@@ -233,23 +100,24 @@ blockquote.note p{margin:0;}
 <li>No account, name, email, or payment card is needed to play. We do not sell your personal information and do not share it for cross-context behavioral (targeted) advertising.</li>
 <li>Progress is saved <strong>on your device</strong>, not on a Cyber Tuna Labs server.</li>
 </ul>
-<p><strong>Web preview (itch.io)</strong></p>
+<p><strong>Former web preview</strong></p>
 <ul>
-<li>The game is hosted by itch.io, which may use cookies and logs under its own policy. The web preview has no ads, no analytics, no crash reporting, and no real-money purchases.</li>
+<li>A public web preview is not currently offered. If you previously played a preview hosted by itch.io, that host may have used cookies and logs under its own policy. The preview had no ads, no analytics, no crash reporting, and no real-money purchases.</li>
 </ul>
-<p><strong>Mobile game (iOS / Android, 13+)</strong></p>
+<p><strong>Forthcoming mobile game (iOS / Android, 13+)</strong></p>
 <ul>
 <li><strong>Ads:</strong> we show Google AdMob ads, <strong>non-personalized only</strong>. We do not use Apple’s App Tracking Transparency prompt, do not read the iOS advertising ID, and the Android advertising ID permission is removed from the app.</li>
 <li><strong>Analytics and crash reports:</strong> <strong>off unless you say yes.</strong> One switch in <strong>Settings → Privacy → ANALYTICS</strong> controls both. The data is anonymous gameplay numbers and crash details. It is not linked to a name, email, or account.</li>
 <li><strong>Purchases:</strong> handled by Apple or Google. We never receive your card number.</li>
 <li><strong>Under 13:</strong> the game asks for your birth year once. Players who say they are under 13 get no analytics and no crash reporting, and see only child-directed ads (including optional rewarded ads and end-of-run ads). See Section 6.</li>
 </ul>
-<h2 id="information-handling-web-itch-io-preview-build">4. Information handling — Web / itch.io Preview Build</h2>
+<h2 id="information-handling-web-itch-io-preview-build">4. Information handling — former web preview</h2>
+<p>A public web preview of Swarm Genesis is not currently offered. This section describes how information was handled if you previously used a preview build, and how local preview data may still sit on a device that ran it.</p>
 <h3 id="s4-1">4.1 Information you provide</h3>
 <ul>
-<li>We do not require an account, and the web preview does not collect your name, email address, or payment information.</li>
+<li>We do not require an account, and a preview build does not collect your name, email address, or payment information.</li>
 <li>If you email us (for example, a privacy request or a support question), we receive whatever you include and use it to respond and to keep a record of the request as needed.</li>
-<li>If you use the in-game Send Feedback control, your browser opens <a href="https://cybertunalabs.itch.io/swarm-genesis">https://cybertunalabs.itch.io/swarm-genesis</a>. Any comment, account activity, or cookie on that page is governed by itch.io, not by a Cyber Tuna Labs comment system.</li>
+<li>If a previous preview’s Send Feedback control opened an itch.io page, any comment, account activity, or cookie on that page is governed by itch.io, not by a Cyber Tuna Labs comment system.</li>
 </ul>
 <h3 id="s4-2">4.2 Game progress and local storage</h3>
 <p>Your progress (including soft currencies, upgrades, settings, local personal records, and similar gameplay state) is stored locally:</p>
@@ -259,26 +127,27 @@ blockquote.note p{margin:0;}
 <li>You may <strong>manually export and import</strong> a JSON save file. An exported save is a file on your device that <strong>you</strong> control. We do not receive a copy unless you choose to send one to us (for example, attached to a support email).</li>
 </ul>
 <p>Browser storage can be cleared, blocked, or treated as ephemeral (for example, in some embedded iframe or third-party storage situations, including some in-app browsers). Clearing site data, using a private window, or uninstalling the game can delete your progress. We do not operate a cloud backup and do not warrant that local progress will survive browser, device, or version changes. See also the Terms of Service.</p>
-<h3 id="s4-3">4.3 Network activity on the web preview</h3>
-<p>The web build is downloaded and run in your browser from itch.io’s hosting. That involves ordinary network requests to itch.io (and any content-delivery systems itch.io uses) to fetch the game, and may involve itch.io cookies, logs, and account features if you are logged into itch.io. Those practices are governed by itch.io’s Privacy Policy (<a href="https://itch.io/docs/legal/privacy-policy">https://itch.io/docs/legal/privacy-policy</a>) and Terms of Service (<a href="https://itch.io/docs/legal/terms">https://itch.io/docs/legal/terms</a>), not by Cyber Tuna Labs. The itch.io game page that hosts the web preview uses Google Analytics, as described in itch.io’s Privacy Policy. The game itself does not load Google Analytics or any other analytics tool.</p>
-<p>The web preview does not integrate third-party advertising, analytics, crash-reporting, or payment SDKs, and it does not upload your save data to a Cyber Tuna Labs server. Opening Send Feedback or following an external link uses your browser to navigate to the linked page.</p>
-<h3 id="s4-4">4.4 In-game store in the web preview</h3>
-<p>The web preview includes a simulated store (for design and playtesting). Purchase confirmations are labeled TEST (or equivalent). <strong>No real money is charged, and no payment card numbers are collected.</strong></p>
-<h3 id="s4-5">4.5 How we use information in the web preview</h3>
+<h3 id="s4-3">4.3 Network activity on a former web preview</h3>
+<p>A previous web build was downloaded and run from itch.io’s hosting. That involved ordinary network requests to itch.io (and any content-delivery systems itch.io uses) to fetch the game, and may have involved itch.io cookies, logs, and account features if you were logged into itch.io. Those practices are governed by itch.io’s Privacy Policy (<a href="https://itch.io/docs/legal/privacy-policy">https://itch.io/docs/legal/privacy-policy</a>) and Terms of Service (<a href="https://itch.io/docs/legal/terms">https://itch.io/docs/legal/terms</a>), not by Cyber Tuna Labs. An itch.io game page that hosted a preview may have used Google Analytics, as described in itch.io’s Privacy Policy. The game itself did not load Google Analytics or any other analytics tool.</p>
+<p>A preview build did not integrate third-party advertising, analytics, crash-reporting, or payment SDKs, and it did not upload save data to a Cyber Tuna Labs server.</p>
+<h3 id="s4-4">4.4 In-game store in a former web preview</h3>
+<p>A previous web preview included a simulated store (for design and playtesting). Purchase confirmations were labeled TEST (or equivalent). <strong>No real money was charged, and no payment card numbers were collected.</strong></p>
+<h3 id="s4-5">4.5 How we use information from a former web preview</h3>
 <ul>
 <li>Local save data is used only to operate the game on your device (resume progress, remember settings, and keep local personal records).</li>
 <li>Email you send us is used to respond to you and to administer privacy or support requests.</li>
-<li>We do not use web-preview game data for advertising or analytics.</li>
+<li>We do not use preview game data for advertising or analytics.</li>
 </ul>
-<h3 id="s4-6">4.6 Sharing in the web preview</h3>
-<p>We do not sell your personal information. We do not share web-preview game data with advertisers or analytics providers. itch.io, as the host of the web preview, may process information as an independent platform operator when you visit or play on itch.io. If we are legally required to disclose information (for example, in response to valid legal process), we will do so only to the extent required.</p>
-<h2 id="information-handling-mobile-game-ios-and-android">5. Information handling — mobile game (iOS and Android)</h2>
+<h3 id="s4-6">4.6 Sharing from a former web preview</h3>
+<p>We do not sell your personal information. We do not share preview game data with advertisers or analytics providers. itch.io, as a former host of a preview, may have processed information as an independent platform operator. If we are legally required to disclose information (for example, in response to valid legal process), we will do so only to the extent required.</p>
+<h2 id="information-handling-mobile-game-ios-and-android">5. Information handling — forthcoming mobile game (iOS and Android)</h2>
+<p>This section describes the practices planned for Swarm Genesis when it is released on iOS and Android. The game is not currently offered on the Apple App Store or Google Play.</p>
 <h3 id="s5-1">5.1 What stays on your device</h3>
 <p>Your save file, settings, and local records stay on your device. We have no accounts, no cloud save, and no server that receives your gameplay. Uninstalling the game or clearing its data deletes this local data.</p>
 <h3 id="s5-2">5.2 In-app purchases</h3>
 <p>Purchases are made through <strong>Apple’s StoreKit</strong> (iOS) or <strong>Google Play Billing</strong> (Android). Apple or Google processes the payment under its own terms and privacy policy. <strong>We never receive your payment card number, billing address, or other payment-method details.</strong> The game checks purchase receipts <strong>on your device</strong> to unlock what you bought; receipts are not sent to a Cyber Tuna Labs server. A <strong>Restore Purchases</strong> control lets you restore one-time purchases on a new device. Refunds are handled under Apple’s or Google’s rules.</p>
 <h3 id="s5-3">5.3 Advertising (Google AdMob and Google User Messaging Platform)</h3>
-<p>The mobile game shows ads from <strong>Google AdMob</strong>. Ads appear as optional rewarded videos you choose to watch, and as skippable full-screen ads on the end-of-run results screen, never during a run. Buying the <strong>Captain’s License (our no-ads purchase)</strong>, a one-time purchase, removes forced ads (the end-of-run full-screen ads) and grants every optional ad bonus instantly, without watching an ad.</p>
+<p>When released, the mobile game is planned to show ads from <strong>Google AdMob</strong>. Ads appear as optional rewarded videos you choose to watch, and as skippable full-screen ads on the end-of-run results screen, never during a run. Buying the <strong>Captain’s License (our no-ads purchase)</strong>, a one-time purchase, removes forced ads (the end-of-run full-screen ads) and grants every optional ad bonus instantly, without watching an ad.</p>
 <p><strong>How we configure ads (players 13 and older)</strong></p>
 <ul>
 <li><strong>Non-personalized ads only.</strong> Ads are not based on your activity across apps or sites. We request non-personalized ads only and have configured AdMob not to use your data for personalized advertising. We set the <strong>maximum ad content rating to T</strong> (Teen).</li>
@@ -358,8 +227,8 @@ blockquote.note p{margin:0;}
 <td><a href="https://policies.google.com/privacy">https://policies.google.com/privacy</a></td>
 </tr>
 <tr>
-<td>itch.io (web preview only)</td>
-<td>Hosting</td>
+<td>itch.io (former web preview only)</td>
+<td>Former hosting, if you previously used a preview</td>
 <td><a href="https://itch.io/docs/legal/privacy-policy">https://itch.io/docs/legal/privacy-policy</a></td>
 </tr>
 </tbody>
@@ -428,7 +297,7 @@ Email: <a href="mailto:privacy@cybertunalabs.com">privacy@cybertunalabs.com</a> 
 <h3 id="s6-4">6.4 Teens (13–15) and other minors</h3>
 <p>We do not <strong>sell</strong> or <strong>share</strong> (for cross-context behavioral advertising) the personal information of anyone we know is under 16, including players aged 13 to 15. Ads shown to teens are non-personalized, and ad requests from players aged 13 to 17 are marked for under-age-of-consent treatment, with a maximum ad content rating of T. The game does not offer accounts, chat, or user-generated content.</p>
 <h3 id="s6-5">6.5 Other countries</h3>
-<p>The mobile game is offered in the United States only. If we later offer it in the EEA or the United Kingdom, where the age of digital consent may be as high as 16 (GDPR Article 8), we will update this policy and the game first.</p>
+<p>When released, the mobile game is intended for the United States only. If we later offer it in the EEA or the United Kingdom, where the age of digital consent may be as high as 16 (GDPR Article 8), we will update this policy and the game first.</p>
 <h2 id="regional-privacy-rights">7. Regional privacy rights</h2>
 <h3 id="s7-1">7.1 U.S. state privacy laws, including California (CCPA / CPRA — Cal. Civ. Code § 1798.100 et seq.)</h3>
 <p>Cyber Tuna Labs LLC is a small studio and may not meet the legal definition of a “business” under California’s law or other state privacy laws (those definitions use revenue and volume tests). <strong>To the extent those laws apply — and as our practice even if they do not —</strong> we offer the rights below to U.S. residents.</p>
@@ -498,9 +367,9 @@ Email: <a href="mailto:privacy@cybertunalabs.com">privacy@cybertunalabs.com</a> 
 <p><strong>We do not sell covered information.</strong> If that ever changes, we will update this policy before any sale and honor opt-out requests.</p>
 <p>You may submit a verified opt-out request by emailing <a href="mailto:privacy@cybertunalabs.com">privacy@cybertunalabs.com</a>, which is our designated request address for NRS 603A.340. Please write “Nevada opt-out” in the subject line and include enough information for us to verify and complete the request.</p>
 <h3 id="s7-3">7.3 European Economic Area and United Kingdom</h3>
-<p>The mobile game is offered in the United States only. The web preview on itch.io can be reached from anywhere. If you are in the EEA or the UK, the EU General Data Protection Regulation (Regulation (EU) 2016/679, “GDPR”), the UK GDPR, and the ePrivacy Directive (Directive 2002/58/EC) may apply to personal data we process about you.</p>
-<p><strong>Controller.</strong> Cyber Tuna Labs LLC, Las Vegas, Nevada, United States, is the controller of personal data that <strong>we</strong> process (for example, the contents of an email you send us). itch.io is a separate controller of data it processes as the platform hosting the web preview.</p>
-<p><strong>What we process and why.</strong> The web preview does not collect personal data from play sessions. Personal data we may process is typically limited to information you voluntarily send us by email, which we process to respond to you and to keep records of privacy or support requests, based on our legitimate interests and/or steps at your request, and where required to comply with law.</p>
+<p>When released, the mobile game is intended for the United States only. A public web preview is not currently offered. If you are in the EEA or the UK, the EU General Data Protection Regulation (Regulation (EU) 2016/679, “GDPR”), the UK GDPR, and the ePrivacy Directive (Directive 2002/58/EC) may apply to personal data we process about you.</p>
+<p><strong>Controller.</strong> Cyber Tuna Labs LLC, Las Vegas, Nevada, United States, is the controller of personal data that <strong>we</strong> process (for example, the contents of an email you send us). itch.io is a separate controller of data it may have processed as a former host of a preview.</p>
+<p><strong>What we process and why.</strong> Play sessions do not send gameplay to a Cyber Tuna Labs server. Personal data we may process is typically limited to information you voluntarily send us by email, which we process to respond to you and to keep records of privacy or support requests, based on our legitimate interests and/or steps at your request, and where required to comply with law.</p>
 <p><strong>Transfers.</strong> We are established in the United States. If you contact us from the EEA or the UK, your email will be received in the United States.</p>
 <p><strong>Rights and complaints.</strong> You may have the right to access, rectify, erase, restrict, or object to processing, to data portability, and to withdraw consent, without affecting prior lawful processing. You may lodge a complaint with your local supervisory authority (in the UK, the Information Commissioner’s Office). To exercise rights against Cyber Tuna Labs LLC, contact us using Section 11. We do not charge a fee unless a request is manifestly unfounded or excessive.</p>
 <p>We cannot fulfill access or deletion requests against itch.io’s, Apple’s, or Google’s systems; contact those companies directly.</p>
@@ -544,7 +413,7 @@ Email: <a href="mailto:privacy@cybertunalabs.com">privacy@cybertunalabs.com</a> 
 </tbody>
 </table>
 <h2 id="security">9. Security</h2>
-<p>We take reasonable technical and organizational measures appropriate to the product: progress is stored on your device rather than on a Cyber Tuna Labs game server; we do not collect payment-card data; analytics and crash reports are opt-in and carry no name, email, or account; and access to our advertising and developer consoles is limited to authorized personnel. No method of electronic storage or transmission is completely secure. Local files and email can be lost, intercepted, or accessed if your device or account is compromised. The web preview also depends on itch.io’s and your browser’s security. You are responsible for the security of your own device, exported save files, and email account.</p>
+<p>We take reasonable technical and organizational measures appropriate to the product: progress is stored on your device rather than on a Cyber Tuna Labs game server; we do not collect payment-card data; analytics and crash reports are opt-in and carry no name, email, or account; and access to our advertising and developer consoles is limited to authorized personnel. No method of electronic storage or transmission is completely secure. Local files and email can be lost, intercepted, or accessed if your device or account is compromised. You are responsible for the security of your own device, exported save files, and email account.</p>
 <h2 id="changes-to-this-policy">10. Changes to this policy</h2>
 <p>If we change this policy, we will post the updated policy with a new effective date at <a href="https://cybertunalabs.com/swarm-genesis/privacy/">https://cybertunalabs.com/swarm-genesis/privacy/</a> and in the in-game Privacy Policy screen, and we will update our App Store and Google Play privacy disclosures. If changes are material — for example, if we add accounts, cloud save, new data collection, new advertising practices, or a new audience — we will update this policy <strong>before</strong> that version of the game is released, and we will give additional notice where the law requires it (for example, an in-game notice, a store-listing update, or direct notice to parents).</p>
 <h2 id="contact">11. Contact</h2>
@@ -558,11 +427,11 @@ Email: <a href="mailto:privacy@cybertunalabs.com">privacy@cybertunalabs.com</a> 
     <strong>Privacy inquiries:</strong> <a href="mailto:privacy@cybertunalabs.com">privacy@cybertunalabs.com</a><br>
     <strong>General support:</strong> <a href="mailto:support@cybertunalabs.com">support@cybertunalabs.com</a></p>
     <p>Please include “Swarm Genesis Privacy” in the subject line so we can route your request.</p>
-    <p>For platform-level privacy matters (itch.io accounts and cookies, or Apple or Google account and payment data), please also consult the relevant platform’s own privacy policy.</p>
+    <p>For platform-level privacy matters (Apple or Google account and payment data, or itch.io accounts and cookies if you previously used a preview), please also consult the relevant platform’s own privacy policy.</p>
   </div>
 </main>
 <footer>
-  <p>Related: Swarm Genesis Terms of Service &amp; EULA (<a href="https://cybertunalabs.com/swarm-genesis/terms/">https://cybertunalabs.com/swarm-genesis/terms/</a>) · Play Swarm Genesis on itch.io (<a href="https://cybertunalabs.itch.io/swarm-genesis">https://cybertunalabs.itch.io/swarm-genesis</a>)</p>
+  <p>Related: Swarm Genesis Terms of Service &amp; EULA (<a href="https://cybertunalabs.com/swarm-genesis/terms/">https://cybertunalabs.com/swarm-genesis/terms/</a>)</p>
   <p>© 2026 Cyber Tuna Labs LLC. All rights reserved.</p>
 </footer>
 </body>

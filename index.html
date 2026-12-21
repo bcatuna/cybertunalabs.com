@@ -2,17 +2,19 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-5xYcIkW6ZK9HWu1KiKfweLtlJedXCO0Xh9QiNVUPBqg='; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Cyber Tuna Labs — Original Games Out of Sin City</title>
-  <meta name="description" content="Cyber Tuna Labs is an independent game studio out of Las Vegas building original games for desktop and mobile, including Swarm Genesis and Cosmic Weave.">
+  <title>Cyber Tuna Labs — Mobile Games Out of Sin City</title>
+  <meta name="description" content="Cyber Tuna Labs is an independent mobile game studio out of Las Vegas. Swarm Genesis and Cosmic Weave are coming soon to iOS and Android.">
   <meta name="author" content="Cyber Tuna Labs LLC">
   <meta name="theme-color" content="#05060a">
   <meta name="format-detection" content="telephone=no">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://cybertunalabs.com/">
   <link rel="privacy-policy" href="https://cybertunalabs.com/swarm-genesis/privacy/">
-  <meta property="og:title" content="Cyber Tuna Labs — Original Games Out of Sin City">
-  <meta property="og:description" content="Original games out of Sin City. No genre box, no filler, just stuff you’ll actually want to play.">
+  <meta property="og:title" content="Cyber Tuna Labs — Mobile Games Out of Sin City">
+  <meta property="og:description" content="Mobile games out of Sin City. Swarm Genesis and Cosmic Weave are coming soon to iOS and Android.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://cybertunalabs.com/">
   <meta property="og:image" content="https://cybertunalabs.com/assets/brand/og-image.png">
@@ -23,8 +25,8 @@
   <meta property="og:site_name" content="Cyber Tuna Labs">
   <meta property="og:locale" content="en_US">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Cyber Tuna Labs — Original Games Out of Sin City">
-  <meta name="twitter:description" content="Original games out of Sin City. No genre box, no filler, just stuff you’ll actually want to play.">
+  <meta name="twitter:title" content="Cyber Tuna Labs — Mobile Games Out of Sin City">
+  <meta name="twitter:description" content="Mobile games out of Sin City. Swarm Genesis and Cosmic Weave are coming soon to iOS and Android.">
   <meta name="twitter:image" content="https://cybertunalabs.com/assets/brand/og-image.png">
   <meta name="twitter:image:alt" content="Cyber Tuna Labs logo">
   <link rel="icon" href="/favicon.ico?v=3" sizes="16x16 32x32 48x48">
@@ -36,7 +38,8 @@
   <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=3" sizes="180x180">
   <link rel="preload" as="image" href="/assets/hero/nebula.webp" type="image/webp">
   <link rel="preload" as="image" href="/assets/brand/logo-stacked.webp" type="image/webp">
-  <link rel="stylesheet" href="/styles.css?v=18">
+  <link rel="stylesheet" href="/styles.css?v=19">
+  <script src="/security.js?v=1"></script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -49,9 +52,9 @@
         "url": "https://cybertunalabs.com/",
         "logo": "https://cybertunalabs.com/assets/press/ctl-emblem.png",
         "email": "support@cybertunalabs.com",
+        "description": "Independent mobile game studio. Swarm Genesis and Cosmic Weave are coming soon to iOS and Android.",
         "sameAs": [
-          "https://www.tiktok.com/@swarm.genesis",
-          "https://cybertunalabs.itch.io/"
+          "https://www.tiktok.com/@swarm.genesis"
         ],
         "address": {
           "@type": "PostalAddress",
@@ -78,23 +81,25 @@
       {
         "@type": "VideoGame",
         "name": "Swarm Genesis",
-        "url": "https://cybertunalabs.itch.io/swarm-genesis",
+        "url": "https://cybertunalabs.com/#swarm-genesis",
         "image": "https://cybertunalabs.com/assets/swarm-genesis/crescent-swarm.jpg",
         "genre": "Sci-fi arcade roguelite",
-        "gamePlatform": ["Web browser"],
-        "creativeWorkStatus": "Free playable web preview",
-        "description": "Sci-fi arcade roguelite from Cyber Tuna Labs. Free in the browser.",
+        "gamePlatform": ["iOS", "Android"],
+        "operatingSystem": "iOS, Android",
+        "creativeWorkStatus": "Coming soon to iOS and Android",
+        "description": "Sci-fi arcade roguelite from Cyber Tuna Labs. Coming soon to iOS and Android.",
         "publisher": { "@id": "https://cybertunalabs.com/#organization" }
       },
       {
         "@type": "VideoGame",
         "name": "Cosmic Weave",
-        "url": "https://cybertunalabs.itch.io/cosmic-weave",
+        "url": "https://cybertunalabs.com/#cosmic-weave",
         "image": "https://cybertunalabs.com/assets/cosmic-weave/home.jpg",
         "genre": "Puzzle",
-        "gamePlatform": ["Web browser", "iOS", "Android"],
-        "creativeWorkStatus": "Playable in browser; mobile in development",
-        "description": "Connect matching crystals with glowing paths that never cross—a cosmic puzzle built for quick sessions.",
+        "gamePlatform": ["iOS", "Android"],
+        "operatingSystem": "iOS, Android",
+        "creativeWorkStatus": "Coming soon to iOS and Android",
+        "description": "Connect matching crystals with glowing paths that never cross. A cosmic puzzle coming soon to iOS and Android.",
         "publisher": { "@id": "https://cybertunalabs.com/#organization" }
       }
     ]
@@ -134,10 +139,10 @@
       </div>
       <div class="wrap hero-grid">
         <div class="hero-copy">
-          <p class="kicker">Independent game studio</p>
+          <p class="kicker">Independent mobile game studio</p>
           <h1 id="hero-title">Cyber Tuna Labs</h1>
           <hr class="rule">
-          <p class="tagline"><span class="tagline-motion"><span class="tagline-line">Original games out of Sin City.</span><span class="tagline-line">No genre box, no filler, just stuff you’ll actually want to play.</span></span></p>
+          <p class="tagline"><span class="tagline-motion"><span class="tagline-line">Mobile games out of Sin City.</span><span class="tagline-line">No genre box, no filler, just stuff you’ll actually want to play.</span></span></p>
           <div class="actions">
             <a class="button" href="#games">Explore Our Games</a>
           </div>
@@ -157,7 +162,7 @@
       <div class="wrap">
         <p class="kicker">Games</p>
         <h2 id="games-title">Our games</h2>
-        <p class="lede">Two projects from the studio. Swarm Genesis is free in the browser. Cosmic Weave is the puzzle we’re building for mobile.</p>
+        <p class="lede">Two mobile games from the studio. Swarm Genesis and Cosmic Weave are coming soon to iOS and Android.</p>
 
         <article class="feature" id="swarm-genesis">
           <span class="card-rim card-rim-swarm" aria-hidden="true"><span class="card-rim-spin"></span></span>
@@ -272,11 +277,11 @@
               </picture>
             </div>
             <div class="pills">
-              <span class="pill">Free Playable Web Preview</span>
+              <span class="pill">Coming soon to iOS and Android</span>
             </div>
-            <p class="pitch"><strong>Start from scrap. Become a swarm-ending starship.</strong> Swarm Genesis is our sci-fi arcade roguelite. The ship can aim on its own, or hold a finger on the screen to point the guns where you want them for double damage on all weapons, then evolve as the run unfolds. Play the free web preview today.</p>
+            <p class="pitch"><strong>Start from scrap. Become a swarm-ending starship.</strong> Swarm Genesis is our sci-fi arcade roguelite. The ship can aim on its own, or hold a finger on the screen to point the guns where you want them for double damage on all weapons, then evolve as the run unfolds.</p>
             <div class="actions">
-              <a class="button" href="https://cybertunalabs.itch.io/swarm-genesis">Play Swarm Genesis Preview</a>
+              <a class="button" href="mailto:support@cybertunalabs.com?subject=Cyber%20Tuna%20Labs%20Launch%20Updates">Request launch updates</a>
             </div>
           </div>
         </article>
@@ -316,13 +321,11 @@
             <p class="kicker">Next from the studio</p>
             <h3>Cosmic Weave</h3>
             <div class="pills">
-              <span class="pill">Playable in browser</span>
-              <span class="pill">Mobile in development</span>
+              <span class="pill">Coming soon to iOS and Android</span>
             </div>
             <p class="pitch">Connect matching crystals with glowing paths that never cross—a cosmic puzzle built for quick sessions.</p>
             <div class="actions">
-              <a class="button" href="https://cybertunalabs.itch.io/cosmic-weave" target="_blank" rel="noopener noreferrer">Play on itch.io</a>
-              <a class="button button-ghost" href="mailto:support@cybertunalabs.com?subject=Cyber%20Tuna%20Labs%20Launch%20Updates">Request launch updates</a>
+              <a class="button" href="mailto:support@cybertunalabs.com?subject=Cyber%20Tuna%20Labs%20Launch%20Updates">Request launch updates</a>
             </div>
           </div>
         </article>
@@ -397,7 +400,7 @@
           <article class="card">
             <h3>Player support</h3>
             <p><a href="mailto:support@cybertunalabs.com">support@cybertunalabs.com</a></p>
-            <p>Questions about Swarm Genesis, Cosmic Weave, and the preview.</p>
+            <p>Questions about Swarm Genesis and Cosmic Weave.</p>
           </article>
           <article class="card">
             <h3>Press &amp; media</h3>
@@ -424,7 +427,7 @@
             <p>Follow the game, or email us when you want a note about the next build.</p>
           </div>
           <div class="actions">
-            <a class="button" href="https://www.tiktok.com/@swarm.genesis">TikTok @swarm.genesis</a>
+            <a class="button" href="https://www.tiktok.com/@swarm.genesis" rel="noopener noreferrer">TikTok @swarm.genesis</a>
             <a class="button button-ghost" href="mailto:support@cybertunalabs.com?subject=Cyber%20Tuna%20Labs%20Launch%20Updates">Email for launch updates</a>
           </div>
         </div>
@@ -470,6 +473,6 @@
     </div>
     <p class="lightbox-caption" id="lightbox-caption"></p>
   </dialog>
-  <script src="/site.js?v=18"></script>
+  <script src="/site.js?v=19"></script>
 </body>
 </html>

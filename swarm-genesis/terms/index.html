@@ -2,6 +2,9 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<script src="/security.js?v=1"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="/favicon.ico?v=3" sizes="16x16 32x32 48x48">
 <link rel="icon" href="/assets/brand/favicon-16.png?v=3" sizes="16x16" type="image/png">
@@ -31,139 +34,7 @@
 <meta name="twitter:description" content="Terms of Service and End User License Agreement for Swarm Genesis, operated by Cyber Tuna Labs LLC.">
 <meta name="twitter:image" content="https://cybertunalabs.com/assets/brand/og-image.png">
 <meta name="twitter:image:alt" content="Cyber Tuna Labs logo">
-<style>
-
-:root{
-  --bg:#f6f3ec;
-  --fg:#1b1d21;
-  --muted:#4d5560;
-  --accent:#0b4f6c;
-  --accent-2:#8a3b12;
-  --card:#fffdf8;
-  --border:#d8d0c2;
-  --banner-bg:#3c2a0a;
-  --banner-fg:#ffe8b5;
-  --note-bg:#f3ead6;
-  --note-fg:#3c2a0a;
-  --activate-bg:#f8ece4;
-  --activate-fg:#7a2e0d;
-  --link:#0b4f6c;
-  --link-hover:#092f42;
-}
-@media (prefers-color-scheme:dark){
-  :root{
-    --bg:#0c1016;
-    --fg:#e8eef6;
-    --muted:#a8b3c1;
-    --accent:#7ec8e3;
-    --accent-2:#ffb089;
-    --card:#141b24;
-    --border:#2a3442;
-    --banner-bg:#3d2c0c;
-    --banner-fg:#ffe7b3;
-    --note-bg:#241c10;
-    --note-fg:#ffe7b3;
-    --activate-bg:#2a1810;
-    --activate-fg:#ffb089;
-    --link:#8bd3ee;
-    --link-hover:#c7efff;
-  }
-}
-*{box-sizing:border-box;}
-html{scroll-behavior:smooth;}
-body{
-  margin:0;
-  background:var(--bg);
-  color:var(--fg);
-  font:17px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
-}
-.skip{position:absolute;left:-999px;top:auto;width:1px;height:1px;overflow:hidden;}
-.skip:focus{position:static;width:auto;height:auto;padding:8px 16px;display:inline-block;}
-.banner{
-  background:var(--banner-bg);
-  color:var(--banner-fg);
-  padding:12px 22px;
-  text-align:center;
-  font-size:14px;
-  font-weight:650;
-  letter-spacing:.02em;
-}
-header,main,footer{max-width:760px;margin:0 auto;padding:0 22px;}
-header{padding-top:36px;padding-bottom:8px;}
-h1{font-size:2rem;line-height:1.2;margin:0 0 10px;color:var(--accent);}
-h2{font-size:1.28rem;margin:2.1em 0 .5em;color:var(--accent);}
-h3{font-size:1.05rem;margin:1.4em 0 .4em;}
-p,li{color:var(--fg);}
-.muted,.meta{color:var(--muted);}
-.meta{margin:.15em 0;font-size:15.5px;}
-a{color:var(--link);}
-a:hover{color:var(--link-hover);}
-.note, .activate, .toc, .decisions{
-  background:var(--card);
-  border:1px solid var(--border);
-  border-radius:12px;
-  padding:14px 18px;
-  margin:18px 0;
-}
-.note{background:var(--note-bg);color:var(--note-fg);border-color:transparent;}
-.activate{
-  background:var(--activate-bg);
-  color:var(--activate-fg);
-  border-color:transparent;
-  font-weight:650;
-  font-size:15px;
-}
-.decisions ul{margin:8px 0 0;padding-left:1.2em;}
-.toc{font-size:15.5px;}
-.toc h2{margin-top:0;font-size:1.05rem;}
-.toc ol{margin:0;padding-left:1.25em;}
-.toc li{margin:.25em 0;}
-ul,ol{padding-left:1.25em;}
-li{margin:.35em 0;}
-.contact{
-  background:var(--card);
-  border:1px solid var(--border);
-  border-radius:12px;
-  padding:16px 18px;
-}
-footer{
-  padding:28px 22px 56px;
-  color:var(--muted);
-  font-size:14px;
-}
-footer p{color:var(--muted);}
-@media print{
-  .banner{background:#000;color:#000;border:2px solid #000;}
-  body{background:#fff;color:#000;}
-  a{color:#000;text-decoration:underline;}
-  .note,.activate,.toc,.decisions,.contact{break-inside:avoid;}
-}
-
-
-.studio-bar{
-  background:#07080d;
-  color:#f6f3ec;
-  border-bottom:1px solid rgba(246,243,236,.12);
-  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
-  font-size:15px;
-}
-.studio-bar-inner{
-  width:min(1160px,calc(100% - 2.5rem));
-  margin:0 auto;
-  min-height:64px;
-  padding:10px 0;
-  display:flex;
-  flex-wrap:wrap;
-  gap:10px 18px;
-  align-items:center;
-  justify-content:space-between;
-}
-.studio-bar a{color:#f6f3ec;font-weight:650;text-decoration:none;}
-.studio-bar a:hover,.studio-bar a:focus-visible{color:#8ef6ff;}
-.studio-brand{display:inline-flex;align-items:center;line-height:0;}
-.studio-brand img{height:36px;width:auto;display:block;}
-.studio-bar-links{display:flex;flex-wrap:wrap;gap:4px 14px;}
-</style>
+<link rel="stylesheet" href="/legal.css?v=1">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -179,10 +50,10 @@ footer p{color:var(--muted);}
 <header>
   <h1>Swarm Genesis — Terms of Service and End User License Agreement</h1>
   <p class="meta"><strong>Effective date:</strong> November 26, 2026</p>
-  <p class="meta"><strong>Last updated:</strong> November 26, 2026</p>
+  <p class="meta"><strong>Last updated:</strong> December 21, 2026</p>
   <p class="meta"><strong>Operator:</strong> Cyber Tuna Labs LLC, a Nevada limited liability company, Las Vegas, Nevada, United States</p>
   <p class="meta"><strong>Product:</strong> Swarm Genesis</p>
-  <p class="meta"><strong>Public web preview:</strong> <a href="https://cybertunalabs.itch.io/swarm-genesis">https://cybertunalabs.itch.io/swarm-genesis</a></p>
+  <p class="meta"><strong>Current status:</strong> Coming soon to iOS and Android. Swarm Genesis is not currently offered on the Apple App Store or Google Play. A public web preview is not currently offered.</p>
   <p class="meta"><strong>Official terms URL:</strong> <a href="https://cybertunalabs.com/swarm-genesis/terms/">https://cybertunalabs.com/swarm-genesis/terms/</a></p>
 </header>
 <main id="main">
@@ -194,7 +65,7 @@ footer p{color:var(--muted);}
       <li><a href="#scope">Scope</a></li>
       <li><a href="#license">License grant</a></li>
       <li><a href="#ip">Intellectual property</a></li>
-      <li><a href="#preview">Web preview and test-store disclaimer</a></li>
+      <li><a href="#preview">Former web preview and test-store disclaimer</a></li>
       <li><a href="#virtual-items">Virtual currency and in-app purchases</a></li>
       <li><a href="#acceptable-use">Acceptable use</a></li>
       <li><a href="#saves">User-exported save files</a></li>
@@ -218,15 +89,15 @@ footer p{color:var(--muted);}
   <h2 id="scope">2. Scope</h2>
   <p>These Terms apply to:</p>
   <ul>
-    <li>The <strong>Web / itch.io Preview Build</strong>, a free, in-development HTML5 preview currently published at <a href="https://cybertunalabs.itch.io/swarm-genesis">https://cybertunalabs.itch.io/swarm-genesis</a>, including play in a web browser on itch.io; and</li>
-    <li><strong>Future Apple App Store and Google Play builds</strong> of Swarm Genesis, if and when they are released.</li>
+    <li><strong>Forthcoming Apple App Store and Google Play builds</strong> of Swarm Genesis, if and when they are released. The game is coming soon to iOS and Android and is not currently offered on those stores; and</li>
+    <li>Any earlier preview build that a player may already have used. A public web preview is <strong>not currently offered</strong>.</li>
   </ul>
-  <p>The web preview is also subject to <a href="https://itch.io/docs/legal/terms">itch.io’s Terms of Service</a>. Apple App Store or Google Play builds, if released, are also subject to Apple’s or Google’s applicable terms, including their billing and refund rules. If those platform terms conflict with these Terms on a subject the platform exclusively controls (for example, how a store refund is processed), the platform terms control that subject.</p>
+  <p>If you previously used a preview hosted by itch.io, that use was also subject to <a href="https://itch.io/docs/legal/terms">itch.io’s Terms of Service</a>. Apple App Store or Google Play builds, if released, are also subject to Apple’s or Google’s applicable terms, including their billing and refund rules. If those platform terms conflict with these Terms on a subject the platform exclusively controls (for example, how a store refund is processed), the platform terms control that subject.</p>
   <p>These Terms do not make itch.io, Apple, or Google a party to the license we grant you in the Game, except for Apple’s third-party-beneficiary rights described in <a href="#apple">Section 9</a> when you obtain the Game from the Apple App Store.</p>
 
   <h2 id="license">3. License grant</h2>
-  <p>Subject to your compliance with these Terms, Cyber Tuna Labs grants you a limited, personal, non-exclusive, non-transferable, non-sublicensable, revocable license to download, install (where applicable), and play the Game for your own lawful, non-commercial entertainment on devices or browsers you own or control, and in accordance with any applicable platform rules (itch.io, Apple, or Google).</p>
-  <p>This is a license, not a sale. You do not acquire any ownership interest in the Game, in any virtual currency or virtual items, or in any of our intellectual property. We may update, patch, suspend, or discontinue all or part of the Game, including the preview build, at any time.</p>
+  <p>Subject to your compliance with these Terms, Cyber Tuna Labs grants you a limited, personal, non-exclusive, non-transferable, non-sublicensable, revocable license to download, install (where applicable), and play the Game for your own lawful, non-commercial entertainment on devices you own or control, and in accordance with any applicable platform rules (Apple or Google, and itch.io if you previously used a preview hosted there).</p>
+  <p>This is a license, not a sale. You do not acquire any ownership interest in the Game, in any virtual currency or virtual items, or in any of our intellectual property. We may update, patch, suspend, or discontinue all or part of the Game, including any earlier preview build, at any time.</p>
   <p>Except for the limited license above, we and our licensors reserve all rights.</p>
 
   <h2 id="ip">4. Intellectual property</h2>
@@ -234,13 +105,12 @@ footer p{color:var(--muted);}
   <p>You may not copy, distribute, modify, publicly display, or create derivative works of the Game, or use our names or marks, except as these Terms expressly allow or as mandatory law requires.</p>
   <p><strong>Third-party and open-source components.</strong> The Game is built with the Godot engine (MIT License) and ships certain fonts and other third-party or open-source components under their own licenses (including SIL Open Font License 1.1 texts for shipped fonts, and other notices shown in the in-game Credits &amp; Licenses screen). Those components remain subject to their own license terms, which we honor and which are provided in-game. Nothing in these Terms limits your rights under those third-party licenses, and nothing in those licenses grants you rights in the rest of the Game beyond the license in <a href="#license">Section 3</a>.</p>
 
-  <h2 id="preview">5. Web preview and test-store disclaimer</h2>
-  <p>The current public itch.io build is a <strong>free preview</strong> of a game that is <strong>in development</strong>.</p>
+  <h2 id="preview">5. Former web preview and test-store disclaimer</h2>
+  <p>A public web preview of Swarm Genesis is <strong>not currently offered</strong>. Swarm Genesis is coming soon to iOS and Android and remains <strong>in development</strong>.</p>
   <ul>
-    <li>Features, balance, content, store offerings, and available virtual items may change, reset, or be removed as development continues. Progress, local saves, and entitlements in the preview <strong>may not carry forward</strong> to later preview versions or to a future mobile-store release.</li>
-    <li>The in-game store in the web preview is a <strong>test / simulated store</strong>. Buttons and catalog items that display prices are labeled <code>TEST</code> (or equivalent) in the confirmation flow and <strong>charge no real money</strong>. No payment card or other payment-method information is collected by the Game in the preview. Apple App Store and Google Play billing are not active in the current web preview.</li>
-    <li>A persistent notice such as “Free preview — purchases are simulated. No real money is charged.” is recommended on the public web store and, once implemented, should be treated as part of this disclosure.</li>
-    <li>The preview is provided so you can play and give feedback. It is not a paid product, and availability of the itch.io page is not guaranteed.</li>
+    <li>If you previously used a preview build, features, balance, content, store offerings, and available virtual items may have changed, reset, or been removed. Progress, local saves, and entitlements in a preview <strong>may not carry forward</strong> to a future mobile-store release.</li>
+    <li>The in-game store in a former web preview was a <strong>test / simulated store</strong>. Buttons and catalog items that displayed prices were labeled <code>TEST</code> (or equivalent) in the confirmation flow and <strong>charged no real money</strong>. No payment card or other payment-method information was collected by the Game in the preview. Apple App Store and Google Play billing are not active while the game is unreleased.</li>
+    <li>A former preview was provided so people could play and give feedback. It was not a paid product.</li>
   </ul>
 
   <h2 id="virtual-items">6. Virtual currency and in-app purchases</h2>
@@ -249,8 +119,8 @@ footer p{color:var(--muted);}
   <p>The Game may include soft currencies (including Iron, Copper, Alloy, and Quantum), a premium virtual currency called <strong>Flux</strong>, cosmetic items, a seasonal Flight Pass, a Remove Ads entitlement, a Starter Pack, and other virtual items (together, “Virtual Items”). Virtual Items are licensed to you, not sold. They have <strong>no cash value</strong>, are <strong>not real money</strong>, are <strong>non-transferable</strong>, and are not redeemable for any sum of money or monetary value from Cyber Tuna Labs, except where a refund is required by law or by Apple’s or Google’s refund rules.</p>
   <p>You may not sell, trade, scrip, or transfer Virtual Items or Game accounts (none are offered today) outside the Game, or attempt to sublicense them.</p>
 
-  <h3 id="virtual-preview">6.2 Web preview</h3>
-  <p>In the current web preview, catalog prices are displayed for design and playtesting only. Confirming a <code>TEST</code> purchase <strong>does not charge you</strong> and does not create a paid entitlement that Cyber Tuna Labs is obligated to honor in a later paid build.</p>
+  <h3 id="virtual-preview">6.2 Former web preview</h3>
+  <p>In a former web preview, catalog prices were displayed for design and playtesting only. Confirming a <code>TEST</code> purchase <strong>did not charge you</strong> and does not create a paid entitlement that Cyber Tuna Labs is obligated to honor in a later paid build.</p>
 
   <h3 id="virtual-mobile">6.3 Future mobile-store purchases</h3>
   <p class="note" role="note"><strong>Future Mobile Releases:</strong> The in-app purchase terms below apply only if and when Swarm Genesis is released on the Apple App Store or Google Play with real-money purchases enabled.</p>
@@ -273,14 +143,14 @@ footer p{color:var(--muted);}
     <li>Scrape, harvest, or systematically copy the Game, its content, or any related service, or use the Game to train a machine-learning model, except as mandatory law allows;</li>
     <li>Copy, distribute, publicly perform or display, or make commercial use of the Game or its content without our prior written permission, other than ordinary personal play and ordinary sharing of your own screenshots or clips of your play, in a way that does not suggest our endorsement and does not copy substantial game assets;</li>
     <li>Remove or alter copyright, trademark, or license notices, including third-party font and engine notices;</li>
-    <li>Interfere with or disrupt the Game, itch.io, or any related network, or introduce malware;</li>
+    <li>Interfere with or disrupt the Game or any related network, or introduce malware;</li>
     <li>Use the Game for any unlawful purpose, or in a way that infringes or misappropriates our rights or the rights of others;</li>
     <li>Misrepresent a <code>TEST</code> preview action as a real purchase, or make a false refund or chargeback claim.</li>
   </ul>
   <p>We may suspend or terminate your license if you materially breach these Terms.</p>
 
   <h2 id="saves">8. User-exported save files</h2>
-  <p>The Game saves progress locally on your device or in your browser and allows you to <strong>manually export and import</strong> a JSON save file. There is <strong>no cloud save</strong> and <strong>no warranty</strong> that local or exported saves will be preserved, remain compatible with later versions, or transfer to a future mobile-store build.</p>
+  <p>The Game saves progress locally on your device and allows you to <strong>manually export and import</strong> a JSON save file. There is <strong>no cloud save</strong> and <strong>no warranty</strong> that local or exported saves will be preserved, remain compatible with later versions, or transfer to a future mobile-store build.</p>
   <p>You are responsible for exported save files in your possession, including their storage, backup, and security. If you share an exported save, you do so at your own risk. We have no obligation to restore a lost, corrupted, incompatible, or overwritten save. We may change the save format as the Game develops. Imported files that are malformed, tampered with, or used to cheat may be rejected, and we may treat use of manipulated saves as a breach of <a href="#acceptable-use">Section 7</a>.</p>
 
   <h2 id="apple">9. Apple App Store required terms</h2>
@@ -296,11 +166,11 @@ footer p{color:var(--muted);}
     <li>You must comply with applicable third-party terms when using the Game (for example, your wireless-data agreement).</li>
     <li>Apple and Apple’s subsidiaries are <strong>third-party beneficiaries</strong> of these Terms. Upon your acceptance of these Terms, Apple will have the right (and will be deemed to have accepted the right) to enforce these Terms against you as a third-party beneficiary.</li>
   </ul>
-  <p>These Apple-specific terms do not apply to the itch.io web preview or to a Google Play build, except that nothing here limits any right Apple may have independently.</p>
+  <p>These Apple-specific terms do not apply to a former preview build or to a Google Play build, except that nothing here limits any right Apple may have independently.</p>
 
   <h2 id="warranty">10. Disclaimer of warranties</h2>
-  <p>TO THE MAXIMUM EXTENT PERMITTED BY APPLICABLE LAW, THE GAME, THE WEB PREVIEW, VIRTUAL ITEMS, AND ALL RELATED MATERIALS ARE PROVIDED <strong>“AS IS”</strong> AND <strong>“AS AVAILABLE,”</strong> WITHOUT WARRANTIES OF ANY KIND, WHETHER EXPRESS, IMPLIED, OR STATUTORY. CYBER TUNA LABS DISCLAIMS ALL IMPLIED WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, TITLE, AND NON-INFRINGEMENT, AND ANY WARRANTIES ARISING FROM COURSE OF DEALING OR USAGE OF TRADE.</p>
-  <p>WITHOUT LIMITING THE FOREGOING, WE DO NOT WARRANT THAT THE GAME WILL BE UNINTERRUPTED, ERROR-FREE, SECURE, OR COMPATIBLE WITH ALL DEVICES OR BROWSERS; THAT DEFECTS WILL BE CORRECTED; THAT PROGRESS, SAVES, OR VIRTUAL ITEMS WILL BE PRESERVED; OR THAT THE WEB PREVIEW WILL REMAIN AVAILABLE. THE TEST STORE IN THE WEB PREVIEW CHARGES NO REAL MONEY AND CREATES NO PAID ENTITLEMENT.</p>
+  <p>TO THE MAXIMUM EXTENT PERMITTED BY APPLICABLE LAW, THE GAME, ANY FORMER PREVIEW BUILD, VIRTUAL ITEMS, AND ALL RELATED MATERIALS ARE PROVIDED <strong>“AS IS”</strong> AND <strong>“AS AVAILABLE,”</strong> WITHOUT WARRANTIES OF ANY KIND, WHETHER EXPRESS, IMPLIED, OR STATUTORY. CYBER TUNA LABS DISCLAIMS ALL IMPLIED WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, TITLE, AND NON-INFRINGEMENT, AND ANY WARRANTIES ARISING FROM COURSE OF DEALING OR USAGE OF TRADE.</p>
+  <p>WITHOUT LIMITING THE FOREGOING, WE DO NOT WARRANT THAT THE GAME WILL BE UNINTERRUPTED, ERROR-FREE, SECURE, OR COMPATIBLE WITH ALL DEVICES; THAT DEFECTS WILL BE CORRECTED; OR THAT PROGRESS, SAVES, OR VIRTUAL ITEMS WILL BE PRESERVED. A TEST STORE IN A FORMER PREVIEW CHARGED NO REAL MONEY AND CREATES NO PAID ENTITLEMENT.</p>
   <p>SOME JURISDICTIONS DO NOT ALLOW CERTAIN WARRANTY DISCLAIMERS. IN THOSE JURISDICTIONS, THE DISCLAIMER APPLIES TO THE MAXIMUM EXTENT PERMITTED, AND YOU MAY HAVE ADDITIONAL RIGHTS THAT THESE TERMS CANNOT LAWFULLY EXCLUDE.</p>
 
   <h2 id="liability">11. Limitation of liability</h2>
@@ -314,7 +184,7 @@ footer p{color:var(--muted);}
   <p>Platform billing disputes for future App Store or Play purchases remain subject to Apple’s or Google’s applicable refund and dispute processes.</p>
 
   <h2 id="termination">13. Termination</h2>
-  <p>These Terms remain in effect until terminated. You may terminate at any time by stopping use of the Game and deleting it or clearing the web preview’s site data, as applicable. We may suspend or terminate the license granted in <a href="#license">Section 3</a> if you materially breach these Terms, if we discontinue the Game or the preview, or if we are required to do so by law or by a platform.</p>
+  <p>These Terms remain in effect until terminated. You may terminate at any time by stopping use of the Game and deleting it or clearing any former preview’s local data, as applicable. We may suspend or terminate the license granted in <a href="#license">Section 3</a> if you materially breach these Terms, if we discontinue the Game or a preview, or if we are required to do so by law or by a platform.</p>
   <p>On termination, the license ends and you must stop using the Game. Sections that by their nature should survive (including intellectual property, virtual-item disclaimers, acceptable-use remaining obligations, warranty disclaimers, limitation of liability, governing law and venue, and this survival sentence) will survive.</p>
   <p>Termination does not automatically entitle you to a refund of any future mobile-store purchase; refunds follow Apple’s or Google’s rules and applicable law.</p>
 
@@ -338,7 +208,7 @@ footer p{color:var(--muted);}
   </div>
 </main>
 <footer>
-  <p>Related: <a href="https://cybertunalabs.com/swarm-genesis/privacy/">Swarm Genesis Privacy Policy</a> · <a href="https://cybertunalabs.itch.io/swarm-genesis">Play Swarm Genesis on itch.io</a></p>
+  <p>Related: <a href="https://cybertunalabs.com/swarm-genesis/privacy/">Swarm Genesis Privacy Policy</a></p>
   <p>© 2026 Cyber Tuna Labs LLC. All rights reserved.</p>
 </footer>
 </body>
