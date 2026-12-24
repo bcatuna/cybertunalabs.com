@@ -1252,3 +1252,17 @@ dialog::backdrop { background: rgba(0, 0, 0, 0.84); }
   .card-rim-spin,
   .weave-rim-spin { transform: translate(-50%, -50%) rotate(28deg) !important; }
 }
+
+/* Legal-fix draft 2026-12-23: idea submission notice under the Player Ideas button (Y2). Append to styles.css. */
+.idea-note {
+  flex: 1 1 100%;
+  margin: 0;
+  padding-left: 0.85rem;
+  font-size: 0.85rem;
+  line-height: 1.45;
+  color: var(--muted);
+}
+.idea-note a { color: var(--cyan); }
+@media (max-width: 720px) {
+  .idea-note { padding-left: 0.65rem; }
+}
