@@ -9,6 +9,8 @@ The site is static HTML and CSS. GitHub Pages can serve it from the root of the 
 - `/` — studio home (About, Games, Contact, Legal)
 - `/swarm-genesis/privacy/` — Swarm Genesis Privacy Policy
 - `/swarm-genesis/terms/` — Swarm Genesis Terms of Service and EULA
+- `/cosmic-weave/privacy/` — Cosmic Weave Privacy Policy
+- `/cosmic-weave/terms/` — Cosmic Weave Terms of Service and EULA
 
 The policy pages are the public Privacy Policy and Terms of Service. A studio bar above each document links back to the studio and to the companion policy.
 
