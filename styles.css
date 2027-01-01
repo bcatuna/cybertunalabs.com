@@ -474,6 +474,22 @@ h1 {
 }
 .weave .pitch { margin-top: 0.2rem; font-size: 1.12rem; }
 
+.fold {
+  --glow: rgba(232, 196, 140, 0.2);
+  --edge: rgba(232, 196, 140, 0.5);
+  margin-top: 1.2rem;
+  background:
+    radial-gradient(640px 280px at 0% 100%, rgba(232, 196, 140, 0.16), transparent 70%),
+    radial-gradient(520px 240px at 100% 0%, rgba(168, 196, 140, 0.14), transparent 68%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0.015));
+}
+.fold h3 {
+  margin: 0;
+  font-size: clamp(2.2rem, 4vw, 3.4rem);
+  font-weight: 760;
+}
+.fold .pitch { margin-top: 0.2rem; font-size: 1.12rem; }
+
 .pillars {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -693,6 +709,7 @@ dialog::backdrop { background: rgba(0, 0, 0, 0.84); }
   .hero-grid,
   .feature,
   .weave,
+  .fold,
   .pillars,
   .cards,
   .footer-grid { grid-template-columns: 1fr; }
@@ -794,15 +811,21 @@ dialog::backdrop { background: rgba(0, 0, 0, 0.84); }
   pointer-events: none;
 }
 #swarm-genesis,
-#cosmic-weave { isolation: isolate; }
-#cosmic-weave .showcase-media {
+#cosmic-weave,
+#fold-and-fly { isolation: isolate; }
+#cosmic-weave .showcase-media,
+#fold-and-fly .showcase-media {
   perspective: 980px;
   perspective-origin: center 36%;
 }
 #cosmic-weave .showcase-media,
-#cosmic-weave .feature-copy { position: relative; z-index: 1; }
+#cosmic-weave .feature-copy,
+#fold-and-fly .showcase-media,
+#fold-and-fly .feature-copy { position: relative; z-index: 1; }
 #cosmic-weave .device,
-#cosmic-weave .thumbs { position: relative; z-index: 1; }
+#cosmic-weave .thumbs,
+#fold-and-fly .device,
+#fold-and-fly .thumbs { position: relative; z-index: 1; }
 .card-rim {
   position: absolute;
   z-index: 4;
@@ -837,6 +860,17 @@ dialog::backdrop { background: rgba(0, 0, 0, 0.84); }
     #d9b583 318deg,
     #a78bfa 334deg,
     rgba(167, 139, 250, 0) 348deg,
+    transparent 360deg
+  );
+}
+.card-rim-fold .card-rim-spin {
+  background: conic-gradient(
+    from 0deg,
+    transparent 0 292deg,
+    rgba(232, 196, 140, 0) 304deg,
+    #e8c48c 318deg,
+    #c5d6a0 334deg,
+    rgba(197, 214, 160, 0) 348deg,
     transparent 360deg
   );
 }
@@ -922,7 +956,8 @@ dialog::backdrop { background: rgba(0, 0, 0, 0.84); }
   to { transform: translate3d(340%, 0, 0); }
 }
 #swarm-genesis.is-lit,
-#cosmic-weave.is-lit {
+#cosmic-weave.is-lit,
+#fold-and-fly.is-lit {
   --my: 6%;
   border-color: var(--edge);
   box-shadow:
@@ -931,7 +966,8 @@ dialog::backdrop { background: rgba(0, 0, 0, 0.84); }
     0 0 28px -14px var(--glow);
 }
 #swarm-genesis.is-lit::before,
-#cosmic-weave.is-lit::before { opacity: 1; }
+#cosmic-weave.is-lit::before,
+#fold-and-fly.is-lit::before { opacity: 1; }
 .idea-sweep {
   position: absolute;
   z-index: 3;

@@ -11,6 +11,7 @@
   var emblem = document.querySelector(".emblem-motion");
   var tagline = document.querySelector(".tagline-motion");
   var weave = document.querySelector("#cosmic-weave");
+  var fold = document.querySelector("#fold-and-fly");
   var floatNodes = document.querySelectorAll(".device-float");
   var swarm = document.querySelector("#swarm-genesis");
   var floats = [];
@@ -87,7 +88,7 @@
         height: host ? (host.offsetHeight || 1) : 1
       };
     });
-    gameLights = [swarm, weave].filter(Boolean).map(function (host) {
+    gameLights = [swarm, weave, fold].filter(Boolean).map(function (host) {
       var prev = null;
       for (var i = 0; i < gameLights.length; i++) {
         if (gameLights[i].host === host) prev = gameLights[i];
@@ -214,10 +215,11 @@
       if (hero) liveObserver.observe(hero);
       if (weave) liveObserver.observe(weave);
       if (swarm) liveObserver.observe(swarm);
+      if (fold) liveObserver.observe(fold);
 
       var groups = [
         "#games > .wrap > .kicker, #games > .wrap > h2, #games > .wrap > .lede",
-        "#swarm-genesis, #cosmic-weave",
+        "#swarm-genesis, #cosmic-weave, #fold-and-fly",
         "#studio > .wrap > .kicker, #studio > .wrap > h2, #studio > .wrap > .lede",
         "#studio .pillar",
         "#studio .idea-band",
@@ -254,7 +256,7 @@
       groups.forEach(function (selector) {
         Array.prototype.forEach.call(document.querySelectorAll(selector), function (el) {
           el.classList.add("reveal");
-          if (el.id === "swarm-genesis" || el.id === "cosmic-weave") el.classList.add("reveal-card");
+          if (el.id === "swarm-genesis" || el.id === "cosmic-weave" || el.id === "fold-and-fly") el.classList.add("reveal-card");
           else if (el.classList.contains("pillar")) el.classList.add("motion-pillar");
           else if (el.classList.contains("idea-band")) el.classList.add("motion-idea");
           else if (el.classList.contains("card") || el.classList.contains("launch")) el.classList.add("motion-press");
