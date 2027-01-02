@@ -794,15 +794,15 @@ dialog::backdrop { background: rgba(0, 0, 0, 0.84); }
   pointer-events: none;
 }
 #swarm-genesis,
-#cosmic-weave { isolation: isolate; }
-#cosmic-weave .showcase-media {
+#crystellation { isolation: isolate; }
+#crystellation .showcase-media {
   perspective: 980px;
   perspective-origin: center 36%;
 }
-#cosmic-weave .showcase-media,
-#cosmic-weave .feature-copy { position: relative; z-index: 1; }
-#cosmic-weave .device,
-#cosmic-weave .thumbs { position: relative; z-index: 1; }
+#crystellation .showcase-media,
+#crystellation .feature-copy { position: relative; z-index: 1; }
+#crystellation .device,
+#crystellation .thumbs { position: relative; z-index: 1; }
 .card-rim {
   position: absolute;
   z-index: 4;
@@ -922,7 +922,7 @@ dialog::backdrop { background: rgba(0, 0, 0, 0.84); }
   to { transform: translate3d(340%, 0, 0); }
 }
 #swarm-genesis.is-lit,
-#cosmic-weave.is-lit {
+#crystellation.is-lit {
   --my: 6%;
   border-color: var(--edge);
   box-shadow:
@@ -931,7 +931,7 @@ dialog::backdrop { background: rgba(0, 0, 0, 0.84); }
     0 0 28px -14px var(--glow);
 }
 #swarm-genesis.is-lit::before,
-#cosmic-weave.is-lit::before { opacity: 1; }
+#crystellation.is-lit::before { opacity: 1; }
 .idea-sweep {
   position: absolute;
   z-index: 3;
